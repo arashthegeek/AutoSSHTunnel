@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+jobs:
+  project-check:
+    name: Project Structure Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Required Files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f .gitignore
+          test -f .dockerignore
+          test -f pinggy-agent/Dockerfile
+          test -f gist-updater/Dockerfile
+
+      - name: Check Required Directories
+        run: |
+          test -d tests
+          test -d deploy
+          test -d docs
+
+      - name: Pipeline Success
+        run: echo "All project structure checks passed!"
